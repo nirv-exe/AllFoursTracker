@@ -10,7 +10,7 @@ const undoIcon = (
   </svg>
 );
 
-export default function TeamCard({teamName, teamID}){
+export default function TeamCard({teamName, teamID, addPoints}){
     const points = [
         {type: "high", points: 1},
         {type: "low", points: 1},
@@ -35,21 +35,28 @@ export default function TeamCard({teamName, teamID}){
           {teamName}
         </div>
         <div className="points-buttons grid grid-cols-2 font-semibold gap-2.5 text-sm">
-          <button className="col-span-2 bg-white/80 rounded-md py-2 cursor-pointer active:bg-white/60 transition">
+          <button
+            className="col-span-2 bg-white/80 rounded-md py-2 cursor-pointer active:bg-white/60 transition"
+            onClick={() => addPoints(teamID, 1)}
+          >
             +1
           </button>
-          {points.map(({ type }) => {
+          {points.map(({ type, points }) => {
             return (
               <button
                 key={type}
                 className={`cursor-pointer capitalize transition ${type === "hang-jack" ? "col-span-2" : ""} bg-white/80 active:bg-white/60 rounded-md p-2 text-center`}
+                onClick={() => addPoints(teamID, points)}
               >
                 {type}
               </button>
             );
           })}
           <div className="col-span-2 flex w-full gap-2">
-            <button className="transition bg-white/80 rounded-md py-2 cursor-pointer active:bg-white/60 w-[65%]">
+            <button
+              className="transition bg-white/80 rounded-md py-2 cursor-pointer active:bg-white/60 w-[65%]"
+              onClick={() => addPoints(teamID, -1)}
+            >
               -1
             </button>
 
@@ -62,11 +69,12 @@ export default function TeamCard({teamName, teamID}){
           ></div>
 
           <div className="kick_buttons col-span-2 flex flex-col gap-2.5">
-            {kick_points.map(({ type }) => {
+            {kick_points.map(({ type, points }) => {
               return (
                 <button
                   key={type}
                   className={`cursor-pointer capitalize transition bg-white/80 rounded-md p-2 text-center active:bg-white/60`}
+                  onClick={() => addPoints(teamID, points)}
                 >
                   {`kick ${type}`}
                 </button>
