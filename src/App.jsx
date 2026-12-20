@@ -1,19 +1,23 @@
 import { useState } from 'react'
 import './App.css'
-//component imports
-import './components/TeamCard'
-import TeamCard from './components/TeamCard'
+
+//Component Imports
+import GameControls from './components/GameControls'
+import Scoreboard from './components/Scoreboard'
+import Header from './components/Header'
+import Settings from './components/settings/Settings'
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
-    <>
-      <div className='flex gap-10 w-dvw h-dvh justify-center items-center bg-gray-800'>
-        <TeamCard teamName={"Team 1"} teamID={1}/>
-        <TeamCard teamName={"Team 2"} teamID={2}/>
-      </div>
-    </>
+    <div className="bg-gray-800 min-w-dvw min-h-dvh px-4 flex flex-col items-center">
+      <Header/>
+      <Scoreboard/>
+      <GameControls/>
+
+      <Settings/>
+    </div>
   )
 }
 
