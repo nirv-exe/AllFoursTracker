@@ -8,6 +8,7 @@ export default function GamePoints({ disabled }){
         if (event.detail === 0){
             setPoints(prev => prev === 1 ? 2 : 1);
             lastTap.current = null;
+            return;
         }
 
         const now = performance.now();
@@ -24,13 +25,13 @@ export default function GamePoints({ disabled }){
       <button
         disabled={disabled}
         onClick={handleTap}
-        className="bg-white/15 rounded-full flex px-6 py-3 text-mist-200 gap-2 active:bg-white/20 hover:bg-white/10 transition"
+        className="bg-white/15 rounded-full flex px-6 py-3 text-mist-200 gap-2 active:bg-white/20 hover:bg-white/10 transition touch-manipulation"
       >
         <span>Game: </span>
 
         <div className="h-6 overflow-hidden" aria-hidden="true">
           <div
-            className={`flex flex-col font-bold touch-manipulation transition-transform duration-300 ease-in-out motion-reduce:transition-none
+            className={`flex flex-col font-bold  transition-transform duration-300 ease-in-out motion-reduce:transition-none
                                 ${
                                   points === 1
                                     ? "translate-y-0"

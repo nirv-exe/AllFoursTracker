@@ -11,10 +11,10 @@ let icon = (
 );
 
 
-export default function ThemeToggle(){
+export default function ThemeToggle({ disabled }){
     return (
       <div>
-        <button className="flex items-center justify-center p-3 rounded-full bg-white/15 hover:bg-white/10 active:bg-white/20">
+        <button disabled={disabled} aria-label="Customise Theme" className="flex items-center justify-center p-3 rounded-full bg-white/15 hover:bg-white/10 active:bg-white/20">
           {icon}
         </button>
       </div>

@@ -17,7 +17,6 @@ let icon = (
 
 export default function Settings(){
   const [isOpen, setIsOpen] = useState(false);
-  const [rotation, setRotation] = useState(0);
   
   const settingsRef = useRef(null);
     useEffect(() => {
@@ -60,7 +59,7 @@ export default function Settings(){
         </div>
 
         <div
-          className={`absolute righ-0 top-0 origin-left transition duration-400 ease-in-out motion-reduce:transition-none ${isOpen ? "-translate-x-46 opacity-100 scale-100 delay-65" : "translate-x-0 opacity-0 scale-50 pointer-events-none"}`}
+          className={`absolute right-0 top-0 origin-left transition duration-400 ease-in-out motion-reduce:transition-none ${isOpen ? "-translate-x-46 opacity-100 scale-100 delay-65" : "translate-x-0 opacity-0 scale-50 pointer-events-none"}`}
         >
           <ThemeToggle disabled={!isOpen}/>
         </div>

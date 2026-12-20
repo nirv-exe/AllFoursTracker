@@ -38,7 +38,7 @@ export default function TeamCard({teamName, teamID}){
           <button className="col-span-2 bg-white/80 rounded-md py-2 cursor-pointer active:bg-white/60 transition">
             +1
           </button>
-          {points.map(({ type, points }) => {
+          {points.map(({ type }) => {
             return (
               <button
                 key={type}
@@ -62,7 +62,7 @@ export default function TeamCard({teamName, teamID}){
           ></div>
 
           <div className="kick_buttons col-span-2 flex flex-col gap-2.5">
-            {kick_points.map(({ type, points }) => {
+            {kick_points.map(({ type }) => {
               return (
                 <button
                   key={type}
