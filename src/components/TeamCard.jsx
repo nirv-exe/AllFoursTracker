@@ -27,7 +27,7 @@ export default function TeamCard({teamName, teamID, addPoints}){
 
     return (
       <div
-        className={`team-card flex h-max p-4 flex-col rounded-xl gap-4 font-sans max-w-2xs border-2 ${teamID === 1 ? "bg-blue-600/60 border-blue-600" : "bg-red-600/60 border-red-600"}`}
+        className={`team-card flex w-full h-max p-4 flex-col rounded-xl gap-4 font-sans max-w-2xs border-2 ${teamID === 1 ? "bg-blue-600/60 border-blue-600" : "bg-red-600/60 border-red-600"}`}
       >
         <div
           className={`team-name-header text-xl text-center font-bold ${teamID === 1 ? "text-blue-200" : "text-red-200"}`}

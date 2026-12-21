@@ -42,7 +42,7 @@ export default function Settings(){
     }
 
     return (
-      <div className="flex absolute bottom-6 right-7 gap-3" ref={settingsRef}>
+      <div className="flex absolute bottom-6 right-4 gap-3" ref={settingsRef}>
         <button
           onClick={toggleSettings}
           aria-expanded={isOpen}
