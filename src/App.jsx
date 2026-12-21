@@ -21,6 +21,8 @@ function App() {
     team2Name: "Team 2"
   })
 
+  const [editingTeam, setEditingTeam] = useState(null);
+
   function addPoints(teamNo, pointAmt){
     const team = `team${teamNo}`;
 
@@ -42,10 +44,20 @@ function App() {
 
   function newGame(){
     resetScore();
+    setEditingTeam(null);
     setTeamName({
       team1Name: "Team 1",
       team2Name: "Team 2",
     });
+  }
+
+  function editTeamName(teamNo, newName){
+    const team = `team${teamNo}Name`;
+
+    setTeamName(prev => ({
+      ...prev,
+      [team]: newName
+    }));
   }
 
   let winner = null;
@@ -73,7 +85,7 @@ function App() {
     <div className="bg-gray-800 min-w-dvw min-h-dvh px-4 flex flex-col items-center">
       <Header/>
       <Scoreboard points={points} resetScore={resetScore} newGame={newGame}/>
-      <GameControls addPoints={addPoints} teamNames={teamName}/>
+      <GameControls addPoints={addPoints} teamNames={teamName} editName={editTeamName} editingTeam={editingTeam} setEditingTeam={setEditingTeam}/>
       <Settings/>
     </div>
   )
