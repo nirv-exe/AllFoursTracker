@@ -102,7 +102,7 @@ export default function TeamCard({teamName, teamID, addPoints, editName, editing
           <div className="flex gap-2 flex-col">
             <input
               type="text"
-              className={`${teamID === 1 ? "text-blue-200 outline-blue-600" : "text-red-200 outline-red-600"} max-w-full text-center font-semibold py-2 rounded-lg flex-1 min-w-0 focus-visible: outline-2`}
+              className={`${teamID === 1 ? "text-blue-200 outline-blue-600" : "text-red-200 outline-red-600"} max-w-full text-center font-semibold py-2 rounded-lg flex-1 min-w-0 focus-visible:outline-2`}
               placeholder="Enter New Name"
               value={draftName}
               autoFocus={true}
@@ -114,7 +114,7 @@ export default function TeamCard({teamName, teamID, addPoints, editName, editing
             <div className="flex justify-center items-center gap-2">
               <button className="flex-1 h-8 flex justify-center items-center rounded-lg bg-green-600 active:bg-green-600/80 transition shrink-0 disabled:opacity-50"
               onClick={confirmName}
-              disabled={draftName === ""}
+              disabled={draftName.trim() === ""}
               aria-label="Confirm-Name"
               >
                 {checkMark}
@@ -134,7 +134,7 @@ export default function TeamCard({teamName, teamID, addPoints, editName, editing
             disabled={editingTeam !== null}
           >
             <span className="truncate min-w-0">{teamName}</span>
-            <div className="shrink-0">{editIcon}</div>
+            <span className="shrink-0">{editIcon}</span>
           </button>
         )}
 
