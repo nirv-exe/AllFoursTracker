@@ -6,6 +6,7 @@ import GameControls from './components/GameControls'
 import Scoreboard from './components/Scoreboard'
 import Header from './components/Header'
 import Settings from './components/settings/Settings'
+import WinnerModal from './components/WinnerModal'
 
 //Library Imports
 import confetti from 'canvas-confetti'
@@ -60,7 +61,7 @@ function App() {
     }));
   }
 
-  let winner = null;
+  let winner = null; // Stores the winning team's ID
   
   if (points["team1"] === 14) {
     winner = 1;
@@ -84,6 +85,7 @@ function App() {
   return (
     <div className="bg-gray-800 min-w-dvw min-h-dvh px-4 flex flex-col items-center">
       <Header/>
+      {winner && <WinnerModal winningTeam={winner} team1Score={points.team1} team2Score={points.team2} teamNames={teamName} resetGame={resetScore}/>}      
       <Scoreboard points={points} resetScore={resetScore} newGame={newGame}/>
       <GameControls addPoints={addPoints} teamNames={teamName} editName={editTeamName} editingTeam={editingTeam} setEditingTeam={setEditingTeam}/>
       <Settings/>
