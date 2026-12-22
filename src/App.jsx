@@ -83,13 +83,15 @@ function App() {
   },[winner]);
 
   return (
-    <div className="bg-gray-800 min-w-dvw min-h-dvh px-4 flex flex-col items-center">
-      <Header/>
+    <>
       {winner && <WinnerModal winningTeam={winner} team1Score={points.team1} team2Score={points.team2} teamNames={teamName} resetGame={resetScore}/>}      
-      <Scoreboard points={points} resetScore={resetScore} newGame={newGame}/>
-      <GameControls addPoints={addPoints} teamNames={teamName} editName={editTeamName} editingTeam={editingTeam} setEditingTeam={setEditingTeam}/>
-      <Settings/>
-    </div>
+      <div className="bg-gray-800 min-w-dvw min-h-dvh px-4 flex flex-col items-center" inert={winner !== null}>
+        <Header/>
+        <Scoreboard points={points} resetScore={resetScore} newGame={newGame}/>
+        <GameControls addPoints={addPoints} teamNames={teamName} editName={editTeamName} editingTeam={editingTeam} setEditingTeam={setEditingTeam}/>
+        <Settings/>
+      </div>
+    </>
   )
 }
 
