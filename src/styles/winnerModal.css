@@ -1,0 +1,51 @@
+@keyframes modalFadeIn{
+    from {
+        opacity: 0;
+    } to {
+        opacity: 1;
+    }
+}
+@keyframes modalFadeOut{
+    from {
+        opacity: 1;
+    } to {
+        opacity: 0;
+    }
+}
+
+@keyframes modalEnter {
+    from {
+        transform: scale(0.97) translateY(14px);
+    } to {
+        transform: scale(1) translate(0);
+    }
+}
+@keyframes modalExit {
+    from {
+        transform: scale(1) translate(0);
+    } to {
+        transform: scale(0.97) translateY(14px);
+    }
+}
+
+.fade-in{
+    animation: modalFadeIn 350ms ease-out;
+}
+
+.fade-out{
+    animation: modalFadeOut 200ms ease-in forwards;
+}
+
+.modal-entry{
+    animation: modalEnter 350ms ease-out;
+}
+
+.modal-exit{
+    animation: modalExit 200ms ease-in forwards;
+}
+
+@media(prefers-reduced-motion: reduce){
+    .fade-in, .fade-out, .modal-entry, .modal-exit{
+        animation-duration: 1ms;
+    }
+}
