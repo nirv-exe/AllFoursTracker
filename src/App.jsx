@@ -7,6 +7,7 @@ import Scoreboard from './components/Scoreboard'
 import Header from './components/Header'
 import Settings from './components/settings/Settings'
 import WinnerModal from './components/WinnerModal'
+import ThemeMenu from './components/themes/ThemeMenu'
 
 //Library Imports
 import confetti from 'canvas-confetti'
@@ -84,6 +85,7 @@ function App() {
 
   return (
     <>
+      <ThemeMenu/>
       {winner && <WinnerModal winningTeam={winner} team1Score={points.team1} team2Score={points.team2} teamNames={teamName} resetGame={resetScore}/>}      
       <div className="bg-gray-800 min-w-dvw min-h-dvh px-4 flex flex-col items-center" inert={winner !== null}>
         <Header/>
