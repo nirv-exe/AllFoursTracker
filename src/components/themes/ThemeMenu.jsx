@@ -1,5 +1,10 @@
+//Library Imports
+import { useState } from "react";
+//Component Imports
 import ThemePreview from "./ThemePreview";
-
+import CustomTheme from "./CustomTheme";
+import ThemePresets from "./ThemePresets";
+import ColourPicker from "./ColourPicker";
 
 const backIcon = (
   <svg
@@ -13,21 +18,11 @@ const backIcon = (
   </svg>
 );
 
-const rightArrow = (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    height="24px"
-    width="24px"
-    fill="#e3e3e3"
-  >
-    <path d="M12.6,12L8,7.4L9.4,6l6,6l-6,6L8,16.6L12.6,12Z" />
-  </svg>
-);
-
 export default function ThemeMenu() {
+  const [selectedTab, setSelectedTab] = useState("custom");
   return (
     <div className="theme-menu-container fixed inset-0 z-50 bg-gray-800 text-white flex flex-col px-4 py-6 gap-6">
+      <ColourPicker/>
       <div className="head grid grid-cols-[1fr_auto_1fr] place-items-center">
         <button
           className="p-3 rounded-md active:bg-white/20 transition justify-self-start"
@@ -41,11 +36,33 @@ export default function ThemeMenu() {
         </button>
       </div>
 
-      <div className="main border border-dotted border-white/60 flex-1 min-h-0 text-white/80 flex flex-col justify-center items-center">
-        <ThemePreview/>
+      <div className="main text-white/80 flex flex-col flex-1 min-h-0 gap-4 items-center">
+        <ThemePreview />
+        <div className="tab-bar w-full flex justify-center items-center gap-2 text-sm bg-gray-900 p-1 rounded-xl">
+          <button
+            className={`flex-1 min-w-0 rounded-lg py-2 font-semibold transition ${selectedTab === "custom" ? "bg-gray-600/80" : ""}`}
+            onClick={() => {
+              setSelectedTab("custom");
+            }}
+          >
+            Custom
+          </button>
+          <button
+            className={`flex-1 min-w-0 rounded-lg py-2 font-semibold transition ${selectedTab === "presets" ? "bg-gray-600/80" : ""}`}
+            onClick={() => {
+              setSelectedTab("presets");
+            }}
+          >
+            Presets
+          </button>
+        </div>
+
+        <div className="w-full flex-1 min-h-0 overflow-y-auto rounded-lg">
+          {selectedTab === 'custom' ? <CustomTheme/> : <ThemePresets/>} 
+        </div>
       </div>
 
-      <div className="footer flex items-center justify-center gap-2">
+      <div className="footer flex items-center justify-center gap-2 shrink-0">
         <button className="flex flex-1 justify-center items-center py-4 active:bg-white/20 rounded-lg transition">
           Reset defaults
         </button>
