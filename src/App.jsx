@@ -85,7 +85,6 @@ function App() {
 
   return (
     <>
-      <ThemeMenu/>
       {winner && <WinnerModal winningTeam={winner} team1Score={points.team1} team2Score={points.team2} teamNames={teamName} resetGame={resetScore}/>}      
       <div className="bg-gray-800 min-w-dvw min-h-dvh px-4 flex flex-col items-center" inert={winner !== null}>
         <Header/>

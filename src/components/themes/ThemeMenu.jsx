@@ -22,7 +22,6 @@ export default function ThemeMenu() {
   const [selectedTab, setSelectedTab] = useState("custom");
   return (
     <div className="theme-menu-container fixed inset-0 z-50 bg-gray-800 text-white flex flex-col px-4 py-6 gap-6">
-      <ColourPicker/>
       <div className="head grid grid-cols-[1fr_auto_1fr] place-items-center">
         <button
           className="p-3 rounded-md active:bg-white/20 transition justify-self-start"
