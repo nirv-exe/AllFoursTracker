@@ -4,7 +4,6 @@ import { useState } from "react";
 import ThemePreview from "./ThemePreview";
 import CustomTheme from "./CustomTheme";
 import ThemePresets from "./ThemePresets";
-import ColourPicker from "./ColourPicker";
 
 const backIcon = (
   <svg

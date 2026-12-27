@@ -7,7 +7,6 @@ import Scoreboard from './components/Scoreboard'
 import Header from './components/Header'
 import Settings from './components/settings/Settings'
 import WinnerModal from './components/WinnerModal'
-import ThemeMenu from './components/themes/ThemeMenu'
 
 //Library Imports
 import confetti from 'canvas-confetti'
